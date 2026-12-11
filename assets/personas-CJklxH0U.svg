@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220">
+  <defs>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5AF84" />
+      <stop offset="100%" stop-color="#C98E63" />
+    </linearGradient>
+    <linearGradient id="ponchoRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D94A38" />
+      <stop offset="100%" stop-color="#A62D20" />
+    </linearGradient>
+    <linearGradient id="ponchoBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E86AB" />
+      <stop offset="100%" stop-color="#1D5B78" />
+    </linearGradient>
+    <linearGradient id="ponchoPlum" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B5386B" />
+      <stop offset="100%" stop-color="#801F47" />
+    </linearGradient>
+  </defs>
+
+  
+  <ellipse cx="140" cy="198" rx="112" ry="10" fill="#000000" opacity="0.15" />
+
+  
+  <g id="person-left">
+    
+    <path d="M 42 126 C 42 110, 92 110, 92 126 L 100 188 L 34 188 Z" fill="url(#ponchoRed)" stroke="#331E18" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 37 166 L 97 166 L 98 175 L 36 175 Z" fill="#F2C14E" stroke="#331E18" stroke-width="2" />
+    
+    <circle cx="67" cy="92" r="24" fill="url(#skinGrad)" stroke="#331E18" stroke-width="3" />
+    
+    <path d="M 43 88 C 43 66, 91 66, 91 88 L 93 102 C 93 107, 87 107, 86 102 L 84 88 L 50 88 L 48 102 C 47 107, 41 107, 41 102 Z" fill="#C93B2B" stroke="#331E18" stroke-width="3" stroke-linejoin="round" />
+    <rect x="44" y="81" width="46" height="7" rx="2" fill="#F2C14E" stroke="#331E18" stroke-width="2" />
+    <circle cx="67" cy="65" r="5" fill="#F2C14E" stroke="#331E18" stroke-width="2.5" />
+    
+    <circle cx="59" cy="94" r="2.6" fill="#331E18" />
+    <circle cx="75" cy="94" r="2.6" fill="#331E18" />
+    <path d="M 60 101 Q 67 108 74 101" fill="none" stroke="#331E18" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="person-right">
+    
+    <path d="M 188 126 C 188 110, 238 110, 238 126 L 246 188 L 180 188 Z" fill="url(#ponchoBlue)" stroke="#331E18" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 183 166 L 243 166 L 244 175 L 182 175 Z" fill="#E87A3E" stroke="#331E18" stroke-width="2" />
+    
+    <circle cx="213" cy="92" r="24" fill="url(#skinGrad)" stroke="#331E18" stroke-width="3" />
+    
+    <ellipse cx="213" cy="76" rx="30" ry="7" fill="#5C4433" stroke="#331E18" stroke-width="3" />
+    <path d="M 193 74 L 197 56 C 198 52, 228 52, 229 56 L 233 74 Z" fill="#6E533F" stroke="#331E18" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 194 69 L 232 69" stroke="#F2C14E" stroke-width="4" />
+    
+    <circle cx="205" cy="94" r="2.6" fill="#331E18" />
+    <circle cx="221" cy="94" r="2.6" fill="#331E18" />
+    <path d="M 206 101 Q 213 108 220 101" fill="none" stroke="#331E18" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="person-center">
+    
+    <path d="M 116 96 L 111 132 M 164 96 L 169 132" stroke="#241914" stroke-width="7" stroke-linecap="round" />
+    
+    <path d="M 110 124 C 110 106, 170 106, 170 124 L 182 194 L 98 194 Z" fill="url(#ponchoPlum)" stroke="#331E18" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 106 124 C 122 146, 158 146, 174 124 L 178 152 C 158 166, 122 166, 102 152 Z" fill="#E85D4A" stroke="#331E18" stroke-width="2.5" stroke-linejoin="round" />
+    
+    <path d="M 101 174 L 179 174 L 181 183 L 99 183 Z" fill="#F2C14E" stroke="#331E18" stroke-width="2" />
+    
+    <circle cx="140" cy="86" r="26" fill="url(#skinGrad)" stroke="#331E18" stroke-width="3" />
+    
+    <ellipse cx="140" cy="68" rx="34" ry="8" fill="#3B251E" stroke="#331E18" stroke-width="3" />
+    <path d="M 118 66 C 118 52, 162 52, 162 66 Z" fill="#C93B2B" stroke="#331E18" stroke-width="3" />
+    <path d="M 116 64 L 164 64" stroke="#F2C14E" stroke-width="3.5" />
+    
+    <circle cx="131" cy="88" r="2.8" fill="#331E18" />
+    <circle cx="149" cy="88" r="2.8" fill="#331E18" />
+    <circle cx="125" cy="94" r="3.2" fill="#E07A68" opacity="0.55" />
+    <circle cx="155" cy="94" r="3.2" fill="#E07A68" opacity="0.55" />
+    <path d="M 132 95 Q 140 103 148 95" fill="none" stroke="#331E18" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+</svg>
