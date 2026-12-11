@@ -12,12 +12,11 @@ const { registerScene } = useScrollDeck();
 const sectionEl = useTemplateRef<HTMLElement>("sectionRef");
 let ctx: gsap.Context | null = null;
 
-// Carga automática de todos los gifs/imágenes en src/assets/peru-es-clave/
+// Carga automática de los gifs/imágenes de videos
 const assetModules = import.meta.glob<string>(
-  "@/assets/peru-es-clave/*.{gif,jpg,jpeg,png,webp}",
+  "@/assets/*.{gif,jpg,jpeg,png,webp}",
   { eager: true, import: "default" },
 );
-
 const allMedia = Object.values(assetModules);
 
 const rows = computed(() => {
@@ -30,7 +29,6 @@ const rows = computed(() => {
       })),
     );
   }
-
   const minPerRow = 6;
   const buckets: string[][] = [[], [], []];
   allMedia.forEach((src, i) => buckets[i % 3]!.push(src));
@@ -47,7 +45,6 @@ const rows = computed(() => {
   });
 });
 
-// Ángulos para las 12 marcas del reloj
 const clockTicks = Array.from({ length: 12 }, (_, i) => ({
   angle: i * 30,
   isMajor: i % 3 === 0,
@@ -57,32 +54,50 @@ onMounted(() => {
   if (!sectionEl.value) return;
 
   ctx = gsap.context(() => {
-    // Estados iniciales
+    // --- ESTADOS INICIALES ---
     gsap.set(".js-title", { autoAlpha: 0, y: 20 });
     gsap.set(".js-carousels", { autoAlpha: 0, y: 50 });
-    gsap.set(".js-era-title", { autoAlpha: 0, y: -24 });
+    gsap.set(".js-era-title-clock", { autoAlpha: 0, y: -24 });
     gsap.set(".js-clock-wrapper", { autoAlpha: 0, x: "-65vw" });
     gsap.set(".js-white-portal", { autoAlpha: 0, scale: 0 });
 
+    // Paisaje siglo XIX
+    gsap.set(".js-landscape-sky", { autoAlpha: 0 });
+    gsap.set(".js-era-title-new", { autoAlpha: 0, y: -30 });
+    gsap.set(".js-cloud-left", { x: "-20vw", y: "-20vh", autoAlpha: 0 });
+    gsap.set(".js-cloud-right", { x: "20vw", y: "-20vh", autoAlpha: 0 });
+    gsap.set(".js-mountain-left", { y: "45vh", autoAlpha: 0 });
+    gsap.set(".js-mountain-right", { y: "45vh", autoAlpha: 0 });
+    gsap.set(".js-grass-bg", { y: "30vh", autoAlpha: 0 });
+    gsap.set(".js-crops-mound", { y: "40vh", autoAlpha: 0 });
+
+    // Saco de fertilizante
+    gsap.set(".js-sack-container", { y: "60vh", autoAlpha: 0 });
+
+    // Transición Prosperidad Falaz
+    gsap.set(".js-flash-white", { autoAlpha: 0 });
+    gsap.set(".js-falaz-title", { autoAlpha: 0, scale: 0.95 });
+
+    // --- TIMELINE SCROLLTRIGGER ---
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionEl.value,
         start: "top top",
-        end: "+=450%", // Espacio ampliado para las 5 paradas (step-0 a step-4)
+        end: "+=850%", // Ampliado para abarcar las 9 paradas de forma holgada
         pin: true,
         scrub: 0.6,
         snap: {
           snapTo: "labelsDirectional",
-          duration: { min: 0.2, max: 0.45 },
+          duration: { min: 0.25, max: 0.5 },
           ease: "power2.inOut",
         },
       },
     });
 
-    // Parada 0: Solo fondo oscuro
+    // step-0: Fondo oscuro inicial
     tl.addLabel("step-0")
 
-      // Parada 1: Fade in del título centrado
+      // step-1: Fade-in "Perú es clave"
       .to(".js-title", {
         autoAlpha: 1,
         y: 0,
@@ -91,7 +106,7 @@ onMounted(() => {
       })
       .addLabel("step-1")
 
-      // Parada 2: El título sube y entran los 3 carousels
+      // step-2: Título sube y entran carousels
       .to(".js-title", {
         y: "-35vh",
         scale: 0.78,
@@ -110,7 +125,7 @@ onMounted(() => {
       )
       .addLabel("step-2")
 
-      // Parada 3: Fade out de título + carousels; entra el reloj desde la izquierda girando antihorario
+      // step-3: Salen videos, entra el reloj girando antihorario + "Siglo XIX"
       .to([".js-title", ".js-carousels"], {
         autoAlpha: 0,
         duration: 0.55,
@@ -126,11 +141,10 @@ onMounted(() => {
         },
         ">-0.1",
       )
-      // Giro antihorario (valores negativos) centrado exactamente en (250, 250) del viewBox
       .to(
         ".js-minute-hand",
         {
-          rotation: -1080 * 6, // 3 vueltas completas en sentido antihorario
+          rotation: -1080,
           svgOrigin: "250 250",
           duration: 1.4,
           ease: "power2.inOut",
@@ -148,25 +162,24 @@ onMounted(() => {
         "<",
       )
       .to(
-        ".js-era-title",
+        ".js-era-title-clock",
         {
           autoAlpha: 1,
           y: 0,
           duration: 0.6,
           ease: "power2.out",
         },
-        "<0.45",
+        "<0.4",
       )
       .addLabel("step-3")
 
-      // Parada 4: Círculo blanco con blur crece desde el centro hasta cubrir toda la pantalla
+      // step-4: Expansión del círculo blanco con blur cubriendo todo
       .to(".js-white-portal", {
         autoAlpha: 1,
         scale: 1,
         duration: 1.1,
         ease: "power2.inOut",
       })
-      // Un último impulso antihorario mientras el blanco cubre la escena
       .to(
         ".js-minute-hand",
         {
@@ -177,7 +190,6 @@ onMounted(() => {
         },
         "<",
       )
-      // Reduce el blur al final para garantizar fondo blanco sólido en los bordes
       .to(
         ".js-white-portal",
         {
@@ -187,7 +199,112 @@ onMounted(() => {
         },
         ">-0.35",
       )
-      .addLabel("step-4");
+      .addLabel("step-4")
+
+      // step-5: El reloj se va; el fondo se tiñe de celeste, brotan pasto, montañas, cosechas, nubes y el título rediseñado
+      .set([".js-clock-wrapper", ".js-era-title-clock"], { autoAlpha: 0 })
+      .to(".js-landscape-sky", {
+        autoAlpha: 1,
+        duration: 0.6,
+        ease: "power1.inOut",
+      })
+      .to(
+        ".js-white-portal",
+        {
+          autoAlpha: 0,
+          duration: 0.4,
+        },
+        "<",
+      )
+      .to(".js-grass-bg", {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.7,
+        ease: "back.out(1.1)",
+      })
+      .to(
+        [".js-mountain-left", ".js-mountain-right", ".js-crops-mound"],
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: "power2.out",
+        },
+        "<0.2",
+      )
+      .to(
+        [".js-cloud-left", ".js-cloud-right"],
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          duration: 0.8,
+          ease: "power2.out",
+        },
+        "<0.3",
+      )
+      .to(
+        ".js-era-title-new",
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "power2.out",
+        },
+        "<0.2",
+      )
+      .addLabel("step-5")
+
+      // step-6: Sube el saco de fertilizante desde abajo
+      .to(".js-sack-container", {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.9,
+        ease: "back.out(1.15)",
+      })
+      .addLabel("step-6")
+
+      // step-7: Flash / fade in a blanco y aparece "Prosperidad falaz"
+      .to(".js-flash-white", {
+        autoAlpha: 1,
+        duration: 0.65,
+        ease: "power2.inOut",
+      })
+      .to(
+        ".js-falaz-title",
+        {
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: "power3.out",
+        },
+        ">-0.1",
+      )
+      .addLabel("step-7")
+
+      // step-8: Se consolida en blanco limpio, ocultando todo para la siguiente escena
+      .to(".js-falaz-title", {
+        autoAlpha: 0,
+        y: -15,
+        duration: 0.5,
+        ease: "power2.in",
+      })
+      .set(
+        [
+          ".js-landscape-sky",
+          ".js-grass-bg",
+          ".js-mountain-left",
+          ".js-mountain-right",
+          ".js-crops-mound",
+          ".js-cloud-left",
+          ".js-cloud-right",
+          ".js-era-title-new",
+          ".js-sack-container",
+        ],
+        { autoAlpha: 0 },
+      )
+      .addLabel("step-8");
 
     if (tl.scrollTrigger) {
       registerScene(props.order, tl.scrollTrigger, [
@@ -196,6 +313,10 @@ onMounted(() => {
         "step-2",
         "step-3",
         "step-4",
+        "step-5",
+        "step-6",
+        "step-7",
+        "step-8",
       ]);
     }
   }, sectionEl.value);
@@ -209,14 +330,14 @@ onUnmounted(() => ctx?.revert());
     ref="sectionRef"
     class="relative h-screen w-full overflow-hidden bg-zinc-950 text-zinc-50 flex items-center justify-center"
   >
-    <!-- Título principal -->
+    <!-- CAPA 1: Título principal ("Perú es clave") -->
     <h1
       class="js-title relative z-20 text-center font-bold tracking-tight text-6xl md:text-8xl select-none"
     >
       Perú es clave
     </h1>
 
-    <!-- 3 carousels infinitos -->
+    <!-- 3 carousels infinitos de videos -->
     <div
       class="js-carousels absolute inset-x-0 bottom-[6vh] z-10 flex flex-col gap-4 md:gap-5"
     >
@@ -251,9 +372,9 @@ onUnmounted(() => ctx?.revert());
       </div>
     </div>
 
-    <!-- Paso 3: Título "Siglo XIX" + Reloj -->
+    <!-- CAPA 2: Reloj + Título provisional "Siglo XIX" -->
     <h2
-      class="js-era-title absolute top-[9vh] z-20 text-center font-bold tracking-tight text-5xl md:text-7xl text-zinc-100 select-none"
+      class="js-era-title-clock absolute top-[9vh] z-20 text-center font-bold tracking-tight text-5xl md:text-7xl text-zinc-100 select-none"
     >
       Siglo XIX
     </h2>
@@ -264,7 +385,6 @@ onUnmounted(() => ctx?.revert());
       <svg
         viewBox="0 0 500 500"
         class="w-[46vmin] h-[46vmin] max-w-[420px] max-h-[420px] drop-shadow-[0_18px_35px_rgba(0,0,0,0.65)]"
-        aria-label="Reloj retrocediendo en el tiempo"
       >
         <defs>
           <linearGradient id="goldBezel" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -282,8 +402,6 @@ onUnmounted(() => ctx?.revert());
             <stop offset="100%" stop-color="#e5e0d5" />
           </radialGradient>
         </defs>
-
-        <!-- Corona / botón lateral superior derecho -->
         <g transform="rotate(60 250 250)">
           <rect
             x="237"
@@ -306,8 +424,6 @@ onUnmounted(() => ctx?.revert());
             stroke-width="6"
           />
         </g>
-
-        <!-- Marco exterior dorado -->
         <circle
           cx="250"
           cy="250"
@@ -316,8 +432,6 @@ onUnmounted(() => ctx?.revert());
           stroke="#4a3108"
           stroke-width="8"
         />
-
-        <!-- Brillo superior izquierdo del marco -->
         <path
           d="M 88 188 A 178 178 0 0 1 196 82"
           fill="none"
@@ -326,8 +440,6 @@ onUnmounted(() => ctx?.revert());
           stroke-linecap="round"
           opacity="0.75"
         />
-
-        <!-- Anillo interior -->
         <circle
           cx="250"
           cy="250"
@@ -336,8 +448,6 @@ onUnmounted(() => ctx?.revert());
           stroke="#4a3108"
           stroke-width="5"
         />
-
-        <!-- Carátula blanca -->
         <circle
           cx="250"
           cy="250"
@@ -346,8 +456,6 @@ onUnmounted(() => ctx?.revert());
           stroke="#4a3108"
           stroke-width="5"
         />
-
-        <!-- Marcas de las 12 horas -->
         <g>
           <rect
             v-for="tick in clockTicks"
@@ -363,8 +471,6 @@ onUnmounted(() => ctx?.revert());
             :transform="`rotate(${tick.angle} 250 250)`"
           />
         </g>
-
-        <!-- Manecilla de la hora -->
         <g class="js-hour-hand">
           <rect
             x="244"
@@ -377,8 +483,6 @@ onUnmounted(() => ctx?.revert());
             stroke-width="4"
           />
         </g>
-
-        <!-- Manecilla de los minutos -->
         <g class="js-minute-hand">
           <rect
             x="245.5"
@@ -391,8 +495,6 @@ onUnmounted(() => ctx?.revert());
             stroke-width="4"
           />
         </g>
-
-        <!-- Pivote central -->
         <circle
           cx="250"
           cy="250"
@@ -401,15 +503,123 @@ onUnmounted(() => ctx?.revert());
           stroke="#4a3108"
           stroke-width="5"
         />
-        <circle cx="245" cy="245" r="4" fill="#fff7d6" opacity="0.9" />
       </svg>
     </div>
 
-    <!-- Paso 4: Círculo blanco con blur que crece desde el centro -->
+    <!-- Círculo blanco que se expande -->
     <div
       class="js-white-portal pointer-events-none absolute left-1/2 top-1/2 z-30 h-[155vmax] w-[155vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white will-change-transform"
       style="filter: blur(36px)"
     />
+
+    <!-- CAPA 3: Paisaje del Siglo XIX -->
+    <div
+      class="js-landscape-sky absolute inset-0 z-10 bg-[#38bdf8] pointer-events-none"
+    >
+      <!-- Nubes superiores -->
+      <img
+        src="@/assets/nube-1.svg"
+        class="js-cloud-left absolute left-4 top-4 w-[28vw] max-w-[320px] opacity-90 object-contain"
+        alt="Nube"
+      />
+      <img
+        src="@/assets/nube-4.svg"
+        class="js-cloud-right absolute right-4 top-4 w-[28vw] max-w-[320px] opacity-90 object-contain"
+        alt="Nube"
+      />
+
+      <!-- Título "Siglo XIX" (Rediseñado) -->
+      <div
+        class="js-era-title-new absolute top-[7vh] inset-x-0 text-center z-20"
+      >
+        <span
+          class="font-serif italic text-amber-50 text-xl tracking-widest uppercase opacity-75 block mb-1"
+        >
+          Hacia el año
+        </span>
+        <h2
+          class="font-serif font-bold text-5xl md:text-7xl text-[#1e293b] tracking-wider drop-shadow-sm select-none"
+        >
+          Siglo XIX
+        </h2>
+      </div>
+
+      <!-- Montañas y pasto -->
+      <img
+        src="@/assets/montana-izq.svg"
+        class="js-mountain-left absolute bottom-0 left-0 h-[65vh] w-[42vw] object-contain object-bottom"
+        alt="Montaña"
+      />
+      <img
+        src="@/assets/montana-der.svg"
+        class="js-mountain-right absolute bottom-0 right-0 h-[65vh] w-[42vw] object-contain object-bottom"
+        alt="Montaña"
+      />
+      <div
+        class="js-grass-bg absolute bottom-0 inset-x-0 h-[35vh] bg-[#4ade80] rounded-t-[50%_25%]"
+      />
+      <img
+        src="@/assets/cosechas.svg"
+        class="js-crops-mound absolute bottom-0 left-1/2 -translate-x-1/2 h-[38vh] w-[75vw] max-w-[1024px] object-contain object-bottom z-10"
+        alt="Cosechas"
+      />
+
+      <!-- Saco de fertilizante flotante -->
+      <div
+        class="js-sack-container absolute bottom-[32vh] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center justify-center w-[25vmin] h-[25vmin] min-w-[180px] min-h-[180px]"
+      >
+        <!-- Aura rotando continuamente (independiente del scroll) -->
+        <div
+          class="js-aura absolute inset-0 flex items-center justify-center aura-spin"
+        >
+          <svg viewBox="0 0 200 200" class="w-full h-full opacity-80">
+            <g
+              transform="translate(100, 100)"
+              stroke="#fef08a"
+              stroke-width="4"
+            >
+              <line
+                v-for="i in 16"
+                :key="i"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="90"
+                :transform="`rotate(${i * 22.5})`"
+                opacity="0.65"
+              />
+            </g>
+          </svg>
+        </div>
+        <!-- Saco -->
+        <img
+          src="@/assets/saco-desconocido.svg"
+          class="relative z-10 w-[82%] h-[82%] object-contain drop-shadow-[0_12px_24px_rgba(234,179,8,0.4)]"
+          alt="Saco de fertilizante"
+        />
+      </div>
+    </div>
+
+    <!-- CAPA 4: Transición Prosperidad Falaz & Lienzo Blanco Final -->
+    <div
+      class="js-flash-white absolute inset-0 z-40 bg-white flex flex-col items-center justify-center pointer-events-none"
+    >
+      <div class="js-falaz-title text-center px-6">
+        <span
+          class="font-sans font-semibold tracking-[0.25em] text-zinc-400 text-sm md:text-base uppercase block mb-3"
+        >
+          Una bonanza inesperada
+        </span>
+        <h1
+          class="font-serif font-black text-5xl md:text-8xl text-[#1e293b] leading-tight select-none"
+        >
+          Prosperidad falaz
+        </h1>
+        <div
+          class="w-24 h-1 bg-amber-500 mx-auto mt-6 rounded-full opacity-80"
+        />
+      </div>
+    </div>
   </section>
 </template>
 
@@ -432,6 +642,15 @@ onUnmounted(() => ctx?.revert());
   }
 }
 
+@keyframes aura-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .marquee-normal {
   animation: marquee-left 28s linear infinite;
   will-change: transform;
@@ -439,6 +658,12 @@ onUnmounted(() => ctx?.revert());
 
 .marquee-reverse {
   animation: marquee-right 32s linear infinite;
+  will-change: transform;
+}
+
+.aura-spin {
+  animation: aura-rotate 24s linear infinite;
+  transform-origin: center center;
   will-change: transform;
 }
 </style>

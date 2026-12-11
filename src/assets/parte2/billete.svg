@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="500" height="320">
+  <defs>
+    
+    <linearGradient id="billWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6EA873" />
+      <stop offset="28%" stop-color="#9BD39A" />
+      <stop offset="56%" stop-color="#629B67" />
+      <stop offset="78%" stop-color="#487C4E" />
+      <stop offset="100%" stop-color="#6EA873" />
+    </linearGradient>
+
+    
+    <linearGradient id="medallionGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FAF7EB" />
+      <stop offset="65%" stop-color="#EAE3CB" />
+      <stop offset="100%" stop-color="#D4C9A8" />
+    </linearGradient>
+
+    
+    <clipPath id="billClip">
+      <path d="M 40 70 C 160 5, 340 135, 460 70 L 460 250 C 340 315, 160 185, 40 250 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="peruvian-bill">
+    
+    <path d="M 40 70 C 160 5, 340 135, 460 70 L 460 250 C 340 315, 160 185, 40 250 Z" fill="url(#billWaveGrad)" />
+
+    
+    <g clip-path="url(#billClip)">
+      
+      <path d="M 110 20 L 185 20 L 185 300 L 110 300 Z" fill="#C4ECC2" opacity="0.28" />
+      
+      <path d="M 310 20 L 395 20 L 395 300 L 310 300 Z" fill="#2A4F30" opacity="0.22" />
+    </g>
+
+    
+    <path d="M 40 70 C 160 5, 340 135, 460 70 L 460 250 C 340 315, 160 185, 40 250 Z" fill="none" stroke="#1E3B23" stroke-width="4.5" stroke-linejoin="round" />
+
+    
+    <path d="M 58 86 C 168 25, 332 147, 442 86 L 442 234 C 332 295, 168 173, 58 234 Z" fill="none" stroke="#264D2C" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <g fill="none" stroke="#264D2C" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+      
+      <path d="M 78 134 Q 124 114, 166 130" />
+      <path d="M 78 152 Q 124 132, 166 148" />
+      <path d="M 78 170 Q 124 150, 166 166" />
+      
+      <path d="M 334 154 Q 378 170, 422 150" />
+      <path d="M 334 172 Q 378 188, 422 168" />
+      <path d="M 334 190 Q 378 206, 422 186" />
+    </g>
+
+    
+    <g fill="#EAE3CB" stroke="#264D2C" stroke-width="2.5">
+      <circle cx="84" cy="92" r="10" />
+      <circle cx="416" cy="116" r="10" />
+      <circle cx="84" cy="204" r="10" />
+      <circle cx="416" cy="228" r="10" />
+    </g>
+
+    
+    <g id="bill-center" transform="translate(250, 160) skewY(12)">
+      
+      <ellipse cx="0" cy="0" rx="60" ry="52" fill="url(#medallionGrad)" stroke="#1E3B23" stroke-width="3.5" />
+      <ellipse cx="0" cy="0" rx="50" ry="43" fill="none" stroke="#629B67" stroke-width="2" />
+
+      
+      <g fill="none" stroke="#1E3B23" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 2 -20 C -4 -31, -27 -31, -28 -15 C -29 -2, -11 -1, -5 3 C 6 9, 6 27, -13 28 C -24 29, -31 22, -31 17" stroke-width="11" />
+        <path d="M 29 -28 L 12 28" stroke-width="9.5" />
+      </g>
+    </g>
+  </g>
+</svg>

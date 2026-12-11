@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    
+    <linearGradient id="coinTopGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FCE47F" />
+      <stop offset="40%" stop-color="#E5B63E" />
+      <stop offset="80%" stop-color="#C28B1E" />
+      <stop offset="100%" stop-color="#9E6D12" />
+    </linearGradient>
+
+    
+    <linearGradient id="coinInnerGrad" x1="20%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#B8831A" />
+      <stop offset="45%" stop-color="#DDA92D" />
+      <stop offset="100%" stop-color="#F7D86A" />
+    </linearGradient>
+
+    
+    <linearGradient id="coinEdgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8C5E0C" />
+      <stop offset="22%" stop-color="#E5B63E" />
+      <stop offset="42%" stop-color="#FCE47F" />
+      <stop offset="72%" stop-color="#B58019" />
+      <stop offset="100%" stop-color="#784E08" />
+    </linearGradient>
+
+    
+    <clipPath id="coinTopClip">
+      <ellipse cx="250" cy="225" rx="170" ry="98" />
+    </clipPath>
+    <clipPath id="coinInnerClip">
+      <ellipse cx="250" cy="225" rx="136" ry="78" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="coin-edge">
+    <path d="M 80 225 L 80 265 A 170 98 0 0 0 420 265 L 420 225 Z" fill="url(#coinEdgeGrad)" stroke="#47310D" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <g stroke="#6E470A" stroke-width="2.5" stroke-linecap="round">
+      <line x1="85.8" y1="250.4" x2="85.8" y2="290.4" />
+      <line x1="102.8" y1="274.0" x2="102.8" y2="314.0" />
+      <line x1="129.8" y1="294.3" x2="129.8" y2="334.3" />
+      <line x1="165.0" y1="309.9" x2="165.0" y2="349.9" />
+      <line x1="206.0" y1="319.7" x2="206.0" y2="359.7" />
+      <line x1="250.0" y1="323.0" x2="250.0" y2="363.0" />
+      <line x1="294.0" y1="319.7" x2="294.0" y2="359.7" />
+      <line x1="335.0" y1="309.9" x2="335.0" y2="349.9" />
+      <line x1="370.2" y1="294.3" x2="370.2" y2="334.3" />
+      <line x1="397.2" y1="274.0" x2="397.2" y2="314.0" />
+      <line x1="414.2" y1="250.4" x2="414.2" y2="290.4" />
+    </g>
+  </g>
+
+  
+  <g id="coin-top">
+    
+    <ellipse cx="250" cy="225" rx="170" ry="98" fill="url(#coinTopGrad)" />
+
+    
+    <g clip-path="url(#coinTopClip)">
+      <polygon points="105,110 175,110 310,340 240,340" fill="#FFF3B0" opacity="0.32" />
+      <polygon points="195,110 220,110 355,340 330,340" fill="#FFF3B0" opacity="0.22" />
+    </g>
+
+    
+    <ellipse cx="250" cy="225" rx="170" ry="98" fill="none" stroke="#47310D" stroke-width="4" />
+
+    
+    <g clip-path="url(#coinInnerClip)">
+      <ellipse cx="250" cy="225" rx="136" ry="78" fill="#9E6D12" />
+      <ellipse cx="255" cy="231" rx="135" ry="77" fill="url(#coinInnerGrad)" />
+      
+      <polygon points="120,130 180,130 300,320 240,320" fill="#FFF3B0" opacity="0.25" />
+    </g>
+    <ellipse cx="250" cy="225" rx="136" ry="78" fill="none" stroke="#47310D" stroke-width="3" />
+  </g>
+
+  
+  <g id="sol-symbol" transform="translate(250, 225) scale(1, 0.577) rotate(-20)">
+    
+    <g transform="translate(4, 9)" fill="none" stroke="#8C5E0C" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 5 -32 C -5 -48, -42 -48, -44 -24 C -46 -4, -18 -2, -8 4 C 10 14, 10 42, -20 44 C -38 45, -48 34, -48 26" stroke-width="20" />
+      <path d="M 44 -44 L 18 44" stroke-width="17" />
+    </g>
+
+    
+    <g fill="none" stroke="#47310D" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 5 -32 C -5 -48, -42 -48, -44 -24 C -46 -4, -18 -2, -8 4 C 10 14, 10 42, -20 44 C -38 45, -48 34, -48 26" stroke-width="22" />
+      <path d="M 44 -44 L 18 44" stroke-width="19" />
+    </g>
+
+    
+    <g fill="none" stroke="#FCE47F" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 5 -32 C -5 -48, -42 -48, -44 -24 C -46 -4, -18 -2, -8 4 C 10 14, 10 42, -20 44 C -38 45, -48 34, -48 26" stroke-width="14" />
+      <path d="M 44 -44 L 18 44" stroke-width="11" />
+    </g>
+  </g>
+</svg>

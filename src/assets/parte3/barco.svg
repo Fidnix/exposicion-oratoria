@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220">
+  <defs>
+    <linearGradient id="hullTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#354A63" />
+      <stop offset="100%" stop-color="#223245" />
+    </linearGradient>
+    <linearGradient id="hullBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C94134" />
+      <stop offset="100%" stop-color="#962A20" />
+    </linearGradient>
+    <linearGradient id="cabinWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCE3EA" />
+    </linearGradient>
+  </defs>
+
+  
+  <g id="ship-smoke" fill="#E6ECEF" stroke="#5C6670" stroke-width="2.5">
+    <circle cx="76" cy="54" r="7" />
+    <circle cx="64" cy="44" r="10" />
+    <circle cx="48" cy="38" r="11" />
+  </g>
+
+  
+  <g id="ship-bridge">
+    
+    <polygon points="72,96 76,66 94,66 98,96" fill="#D94A38" stroke="#1C2630" stroke-width="3" stroke-linejoin="round" />
+    <rect x="75" y="66" width="20" height="8" fill="#223245" stroke="#1C2630" stroke-width="2.5" />
+
+    
+    <rect x="52" y="94" width="60" height="44" rx="3" fill="url(#cabinWhite)" stroke="#1C2630" stroke-width="3" />
+    
+    <rect x="62" y="102" width="40" height="10" rx="2" fill="#4A7396" stroke="#1C2630" stroke-width="2.2" />
+    
+    <circle cx="68" cy="124" r="4" fill="#4A7396" stroke="#1C2630" stroke-width="2" />
+    <circle cx="84" cy="124" r="4" fill="#4A7396" stroke="#1C2630" stroke-width="2" />
+    <circle cx="100" cy="124" r="4" fill="#4A7396" stroke="#1C2630" stroke-width="2" />
+  </g>
+
+  
+  <g id="ship-cargo" stroke="#1C2630" stroke-width="2.8" stroke-linejoin="round">
+    
+    <rect x="118" y="114" width="44" height="24" rx="2" fill="#E5A93E" />
+    <rect x="164" y="114" width="44" height="24" rx="2" fill="#3B8C6E" />
+    
+    <rect x="128" y="90" width="44" height="24" rx="2" fill="#D95D39" />
+    <rect x="174" y="90" width="34" height="24" rx="2" fill="#4E7CA6" />
+  </g>
+
+  
+  <g id="ship-hull">
+    
+    <path d="M 32 138 L 250 138 L 236 164 L 44 164 Z" fill="url(#hullTop)" stroke="#1C2630" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 44 164 L 236 164 L 226 182 L 54 182 Z" fill="url(#hullBottom)" stroke="#1C2630" stroke-width="3" stroke-linejoin="round" />
+    
+    <line x1="46" y1="164" x2="234" y2="164" stroke="#FFFFFF" stroke-width="2.5" />
+  </g>
+
+  
+  <path d="M 24 184 Q 70 178, 116 184 T 208 184 T 260 184" fill="none" stroke="#4D8FA6" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+</svg>

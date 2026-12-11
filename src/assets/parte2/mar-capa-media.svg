@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="waveBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#246278" />
+      <stop offset="100%" stop-color="#1B4D60" />
+    </linearGradient>
+  </defs>
+
+  
+  <path d="M 0 36 Q 150 22, 300 36 T 600 36 T 900 36 T 1200 36 L 1200 180 L 0 180 Z" fill="url(#waveBackGrad)" />
+
+  
+  <path d="M 0 36 Q 150 22, 300 36 T 600 36 T 900 36 T 1200 36" fill="none" stroke="#3D7F96" stroke-width="2" opacity="0.6" />
+</svg>

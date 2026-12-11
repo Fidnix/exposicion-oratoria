@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" preserveAspectRatio="none">
+  <defs>
+    
+    <linearGradient id="asphaltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#272236" />
+      <stop offset="50%" stop-color="#1E1A2B" />
+      <stop offset="100%" stop-color="#151220" />
+    </linearGradient>
+
+    
+    <linearGradient id="sidewalkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A4161" />
+      <stop offset="100%" stop-color="#352E47" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="24" fill="url(#sidewalkGrad)" />
+  <line x1="0" y1="24" x2="1200" y2="24" stroke="#140D21" stroke-width="2" />
+
+  
+  <g stroke="#282138" stroke-width="2" opacity="0.7">
+    <line x1="75" y1="0" x2="65" y2="24" />
+    <line x1="225" y1="0" x2="215" y2="24" />
+    <line x1="375" y1="0" x2="365" y2="24" />
+    <line x1="525" y1="0" x2="515" y2="24" />
+    <line x1="675" y1="0" x2="665" y2="24" />
+    <line x1="825" y1="0" x2="815" y2="24" />
+    <line x1="975" y1="0" x2="965" y2="24" />
+    <line x1="1125" y1="0" x2="1115" y2="24" />
+  </g>
+
+  
+  <rect x="0" y="25" width="1200" height="9" fill="#5D5378" />
+  <line x1="0" y1="34" x2="1200" y2="34" stroke="#120C1C" stroke-width="2" />
+
+  
+  <rect x="0" y="34" width="1200" height="104" fill="url(#asphaltGrad)" />
+
+  
+  <line x1="0" y1="42" x2="1200" y2="42" stroke="#6B6285" stroke-width="2.5" opacity="0.35" />
+  <line x1="0" y1="130" x2="1200" y2="130" stroke="#6B6285" stroke-width="2.5" opacity="0.35" />
+
+  
+  <g id="road-dashes" fill="#E5B63E">
+    <rect x="35" y="82" width="80" height="8" rx="3" />
+    <rect x="185" y="82" width="80" height="8" rx="3" />
+    <rect x="335" y="82" width="80" height="8" rx="3" />
+    <rect x="485" y="82" width="80" height="8" rx="3" />
+    <rect x="635" y="82" width="80" height="8" rx="3" />
+    <rect x="785" y="82" width="80" height="8" rx="3" />
+    <rect x="935" y="82" width="80" height="8" rx="3" />
+    <rect x="1085" y="82" width="80" height="8" rx="3" />
+  </g>
+
+  
+  <rect x="0" y="138" width="1200" height="12" fill="#110C1A" />
+</svg>
