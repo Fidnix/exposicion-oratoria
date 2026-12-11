@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    
+    <radialGradient id="auraCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="40%" stop-color="#FFFBE6" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#FFE98A" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFE98A" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="rayGrad" cx="0" cy="0" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="55%" stop-color="#FFF8D6" stop-opacity="0.85" />
+      <stop offset="85%" stop-color="#FFE98A" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FFE98A" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <filter id="auraBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+
+    
+    <linearGradient id="sackBodyGrad" x1="15%" y1="15%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ECD9B5" />
+      <stop offset="45%" stop-color="#D7BA89" />
+      <stop offset="85%" stop-color="#BC9862" />
+      <stop offset="100%" stop-color="#A6814D" />
+    </linearGradient>
+
+    
+    <linearGradient id="sackTopGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#F2E2C2" />
+      <stop offset="60%" stop-color="#D7BA89" />
+      <stop offset="100%" stop-color="#B08B56" />
+    </linearGradient>
+
+    
+    <linearGradient id="ropeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C99755" />
+      <stop offset="55%" stop-color="#9E6E34" />
+      <stop offset="100%" stop-color="#784F20" />
+    </linearGradient>
+
+    
+    <clipPath id="sackClip">
+      <path d="M 210 166 C 190 198, 146 246, 146 306 C 146 356, 168 380, 250 380 C 332 380, 354 356, 354 306 C 354 246, 310 198, 290 166 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="aura-group" transform="translate(250, 250)">
+    
+    <circle cx="0" cy="0" r="195" fill="url(#auraCore)" />
+
+    
+    <g id="aura-rays" style="transform-box: fill-box; transform-origin: center;">
+      <circle cx="0" cy="0" r="240" fill="none" />
+
+      
+      <g fill="url(#rayGrad)" filter="url(#auraBlur)" opacity="0.85">
+        <polygon points="0,0 -22,-238 22,-238" transform="rotate(0)" />
+        <polygon points="0,0 -14,-215 14,-215" transform="rotate(30)" />
+        <polygon points="0,0 -24,-240 24,-240" transform="rotate(60)" />
+        <polygon points="0,0 -15,-210 15,-210" transform="rotate(90)" />
+        <polygon points="0,0 -22,-238 22,-238" transform="rotate(120)" />
+        <polygon points="0,0 -14,-218 14,-218" transform="rotate(150)" />
+        <polygon points="0,0 -22,-238 22,-238" transform="rotate(180)" />
+        <polygon points="0,0 -14,-215 14,-215" transform="rotate(210)" />
+        <polygon points="0,0 -24,-240 24,-240" transform="rotate(240)" />
+        <polygon points="0,0 -15,-210 15,-210" transform="rotate(270)" />
+        <polygon points="0,0 -22,-238 22,-238" transform="rotate(300)" />
+        <polygon points="0,0 -14,-218 14,-218" transform="rotate(330)" />
+      </g>
+
+      
+      <g fill="url(#rayGrad)">
+        <polygon points="0,0 -14,-235 14,-235" transform="rotate(0)" />
+        <polygon points="0,0 -8,-205 8,-205" transform="rotate(30)" />
+        <polygon points="0,0 -15,-238 15,-238" transform="rotate(60)" />
+        <polygon points="0,0 -9,-200 9,-200" transform="rotate(90)" />
+        <polygon points="0,0 -14,-235 14,-235" transform="rotate(120)" />
+        <polygon points="0,0 -8,-208 8,-208" transform="rotate(150)" />
+        <polygon points="0,0 -14,-235 14,-235" transform="rotate(180)" />
+        <polygon points="0,0 -8,-205 8,-205" transform="rotate(210)" />
+        <polygon points="0,0 -15,-238 15,-238" transform="rotate(240)" />
+        <polygon points="0,0 -9,-200 9,-200" transform="rotate(270)" />
+        <polygon points="0,0 -14,-235 14,-235" transform="rotate(300)" />
+        <polygon points="0,0 -8,-208 8,-208" transform="rotate(330)" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="fertilizer-sack">
+    
+    <path d="M 212 162 L 194 122 C 204 114, 218 114, 228 122 C 240 112, 260 112, 272 122 C 282 114, 296 114, 306 122 L 288 162 Z" fill="url(#sackTopGrad)" stroke="#4A3319" stroke-width="4" stroke-linejoin="round" />
+    
+    <path d="M 228 122 L 236 156 M 272 122 L 264 156" fill="none" stroke="#8C6A3B" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 210 166 C 190 198, 146 246, 146 306 C 146 356, 168 380, 250 380 C 332 380, 354 356, 354 306 C 354 246, 310 198, 290 166 Z" fill="url(#sackBodyGrad)" />
+
+    
+    <g clip-path="url(#sackClip)">
+      
+      <path d="M 285 162 C 306 200, 330 250, 326 308 C 322 350, 286 368, 215 370 C 175 371, 152 362, 140 352 L 140 390 L 365 390 L 365 162 Z" fill="#A6814D" opacity="0.55" />
+      
+      <ellipse cx="250" cy="175" rx="52" ry="12" fill="#8C6A3B" opacity="0.45" />
+      
+      <path d="M 206 184 C 185 214, 162 252, 160 296" fill="none" stroke="#F7EBD2" stroke-width="8" stroke-linecap="round" opacity="0.7" />
+    </g>
+
+    
+    <path d="M 210 166 C 190 198, 146 246, 146 306 C 146 356, 168 380, 250 380 C 332 380, 354 356, 354 306 C 354 246, 310 198, 290 166 Z" fill="none" stroke="#4A3319" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <path d="M 225 182 C 218 196, 212 208, 208 218 M 275 182 C 282 196, 288 208, 292 218" fill="none" stroke="#8C6A3B" stroke-width="3" stroke-linecap="round" />
+    <path d="M 164 336 C 172 344, 182 350, 192 354 M 336 336 C 328 344, 318 350, 308 354" fill="none" stroke="#8C6A3B" stroke-width="3" stroke-linecap="round" />
+
+    
+    <g id="sack-rope">
+      
+      <path d="M 290 164 C 304 170, 312 180, 316 192" fill="none" stroke="#4A3319" stroke-width="9" stroke-linecap="round" />
+      <path d="M 290 164 C 304 170, 312 180, 316 192" fill="none" stroke="#B88644" stroke-width="4" stroke-linecap="round" />
+      <path d="M 288 168 C 296 178, 300 188, 300 200" fill="none" stroke="#4A3319" stroke-width="9" stroke-linecap="round" />
+      <path d="M 288 168 C 296 178, 300 188, 300 200" fill="none" stroke="#9E6E34" stroke-width="4" stroke-linecap="round" />
+
+      
+      <path d="M 205 156 Q 250 166 295 156 L 295 170 Q 250 180 205 170 Z" fill="url(#ropeGrad)" stroke="#4A3319" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <circle cx="290" cy="164" r="9" fill="url(#ropeGrad)" stroke="#4A3319" stroke-width="3.5" />
+    </g>
+
+    
+    <g id="question-mark">
+      
+      <path d="M 227 251 C 227 227, 273 227, 273 252 C 273 271, 250 273, 250 291" fill="none" stroke="#F5E7CA" stroke-width="19" stroke-linecap="round" opacity="0.45" />
+      <circle cx="250" cy="321" r="10.5" fill="#F5E7CA" opacity="0.45" />
+
+      
+      <path d="M 227 248 C 227 224, 273 224, 273 249 C 273 268, 250 270, 250 288" fill="none" stroke="#4A3319" stroke-width="19" stroke-linecap="round" />
+      <circle cx="250" cy="318" r="10.5" fill="#4A3319" />
+    </g>
+  </g>
+</svg>

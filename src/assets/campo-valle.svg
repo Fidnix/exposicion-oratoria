@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    
+    <linearGradient id="grad-montana" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8A7664" />
+      <stop offset="55%" stop-color="#635244" />
+      <stop offset="100%" stop-color="#42362C" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-nieve" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#E8F0F5" />
+      <stop offset="100%" stop-color="#C9D8E2" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-pasto" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8BC34A" />
+      <stop offset="45%" stop-color="#689F38" />
+      <stop offset="100%" stop-color="#487324" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-tierra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7A563E" />
+      <stop offset="50%" stop-color="#5C3D2A" />
+      <stop offset="100%" stop-color="#3D271A" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-trigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE072" />
+      <stop offset="60%" stop-color="#E3B134" />
+      <stop offset="100%" stop-color="#B88318" />
+    </linearGradient>
+
+    
+    <g id="espiga-base">
+      <path d="M 0 0 Q -2 -45, 2 -95" fill="none" stroke="#9E7922" stroke-width="3" stroke-linecap="round" />
+      
+      <path d="M 0 -22 Q -22 -42, -28 -68 Q -12 -48, 0 -30 Z" fill="#C49A2B" stroke="#7D5E14" stroke-width="1" />
+      <path d="M 1 -30 Q 22 -48, 28 -72 Q 12 -54, 1 -38 Z" fill="#D4AA35" stroke="#7D5E14" stroke-width="1" />
+      
+      <g fill="url(#grad-trigo)" stroke="#8A5F10" stroke-width="1">
+        <ellipse cx="2" cy="-102" rx="4.5" ry="9" />
+        <ellipse cx="-6" cy="-90" rx="4.5" ry="9" transform="rotate(-24 -6 -90)" />
+        <ellipse cx="10" cy="-90" rx="4.5" ry="9" transform="rotate(24 10 -90)" />
+        <ellipse cx="-7" cy="-76" rx="4.8" ry="9.5" transform="rotate(-26 -7 -76)" />
+        <ellipse cx="10" cy="-76" rx="4.8" ry="9.5" transform="rotate(26 10 -76)" />
+        <ellipse cx="-6" cy="-62" rx="4.5" ry="9" transform="rotate(-24 -6 -62)" />
+        <ellipse cx="9" cy="-62" rx="4.5" ry="9" transform="rotate(24 9 -62)" />
+      </g>
+    </g>
+  </defs>
+
+  
+  
+  
+  <g id="montana-izq">
+    
+    <path d="M -20 385
+             L 68 188
+             C 88 148, 128 142, 162 168
+             L 295 315 L 295 395 L -20 395 Z" fill="url(#grad-montana)" stroke="#382D24" stroke-width="2" stroke-linejoin="round" />
+
+    
+    <path d="M 118 152 C 138 152, 152 160, 162 168 L 295 315 L 295 395 L 155 395 L 136 250 Z" fill="#2E241C" opacity="0.35" />
+
+    
+    <path d="M 41 248
+             L 68 188
+             C 88 148, 128 142, 162 168
+             L 212 222
+             Q 192 214, 178 228
+             Q 162 214, 144 232
+             Q 124 218, 104 238
+             Q 84 222, 66 244
+             Q 52 236, 41 248 Z" fill="url(#grad-nieve)" stroke="#8A99A4" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  
+  <g id="montana-der">
+    
+    <path d="M 510 310
+             L 618 156
+             C 656 106, 708 104, 756 138
+             L 820 190 L 820 395 L 510 395 Z" fill="url(#grad-montana)" stroke="#382D24" stroke-width="2" stroke-linejoin="round" />
+
+    
+    <path d="M 690 112 C 718 114, 740 126, 756 138 L 820 190 L 820 395 L 680 395 L 698 225 Z" fill="#2E241C" opacity="0.35" />
+
+    
+    <path d="M 578 214
+             L 618 156
+             C 656 106, 708 104, 756 138
+             L 815 186
+             Q 792 178, 770 198
+             Q 746 184, 722 206
+             Q 696 192, 668 214
+             Q 640 198, 610 218
+             Q 594 208, 578 214 Z" fill="url(#grad-nieve)" stroke="#8A99A4" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  
+  <g id="pasto">
+    
+    <path d="M -20 390 Q 220 265, 480 325 T 820 365 L 820 500 L -20 500 Z" fill="#5D8C32" opacity="0.85" />
+
+    
+    <path d="M -30 415
+             Q 400 185, 830 415
+             L 830 500 L -30 500 Z" fill="url(#grad-pasto)" stroke="#3D611E" stroke-width="2" />
+
+    
+    <path d="M 40 382 Q 400 202, 760 382" fill="none" stroke="#B7E374" stroke-width="3" opacity="0.45" stroke-linecap="round" />
+
+    
+    <ellipse cx="400" cy="430" rx="340" ry="45" fill="#2E4A16" opacity="0.3" />
+  </g>
+
+  
+  
+  
+  <g id="cosechas">
+    
+    <g id="cosechas-fondo" opacity="0.88">
+      <use href="#espiga-base" transform="translate(135, 435) scale(0.95) rotate(-12)" />
+      <use href="#espiga-base" transform="translate(185, 425) scale(1.05) rotate(-4)" />
+      <use href="#espiga-base" transform="translate(240, 420) scale(1.0) rotate(6)" />
+      <use href="#espiga-base" transform="translate(295, 412) scale(1.1) rotate(-8)" />
+      <use href="#espiga-base" transform="translate(350, 410) scale(1.05) rotate(5)" />
+      <use href="#espiga-base" transform="translate(410, 412) scale(1.12) rotate(-5)" />
+      <use href="#espiga-base" transform="translate(465, 414) scale(1.02) rotate(8)" />
+      <use href="#espiga-base" transform="translate(525, 418) scale(1.08) rotate(-6)" />
+      <use href="#espiga-base" transform="translate(585, 425) scale(1.0) rotate(7)" />
+      <use href="#espiga-base" transform="translate(645, 435) scale(0.95) rotate(14)" />
+    </g>
+
+    
+    <path d="M 95 438
+             Q 140 420, 195 430
+             Q 260 415, 330 426
+             Q 405 412, 480 426
+             Q 555 415, 625 432
+             Q 675 426, 715 446
+             L 725 500 L 80 500 Z" fill="#4A3020" stroke="#2E1D13" stroke-width="1.6" />
+
+    
+    <g id="cosechas-frente">
+      <use href="#espiga-base" transform="translate(160, 455) scale(1.15) rotate(-10)" />
+      <use href="#espiga-base" transform="translate(205, 450) scale(1.22) rotate(4)" />
+      <use href="#espiga-base" transform="translate(265, 445) scale(1.18) rotate(-6)" />
+      <use href="#espiga-base" transform="translate(320, 440) scale(1.28) rotate(-10)" />
+      <use href="#espiga-base" transform="translate(375, 442) scale(1.2) rotate(6)" />
+      <use href="#espiga-base" transform="translate(435, 440) scale(1.25) rotate(-4)" />
+      <use href="#espiga-base" transform="translate(495, 444) scale(1.18) rotate(8)" />
+      <use href="#espiga-base" transform="translate(555, 448) scale(1.22) rotate(-5)" />
+      <use href="#espiga-base" transform="translate(615, 456) scale(1.15) rotate(10)" />
+    </g>
+
+    
+    <path d="M 105 456
+             Q 165 440, 225 452
+             Q 290 438, 355 450
+             Q 425 436, 495 452
+             Q 565 442, 635 458
+             Q 680 454, 725 472
+             L 745 500 L 85 500 Z" fill="url(#grad-tierra)" stroke="#2E1D13" stroke-width="1.8" stroke-linejoin="round" />
+
+    
+    <g stroke="#3B2416" stroke-width="2" fill="none" opacity="0.65" stroke-linecap="round">
+      <path d="M 145 472 Q 205 462, 275 474" />
+      <path d="M 325 468 Q 395 458, 465 472" />
+      <path d="M 515 474 Q 580 464, 650 480" />
+    </g>
+  </g>
+</svg>
