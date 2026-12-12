@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    
+    <linearGradient id="scaleGold" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FCE47F" />
+      <stop offset="45%" stop-color="#E5B63E" />
+      <stop offset="85%" stop-color="#C28B1E" />
+      <stop offset="100%" stop-color="#96660F" />
+    </linearGradient>
+
+    
+    <linearGradient id="pillarGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B58019" />
+      <stop offset="35%" stop-color="#FCE47F" />
+      <stop offset="70%" stop-color="#DDA92D" />
+      <stop offset="100%" stop-color="#8C5E0C" />
+    </linearGradient>
+
+    
+    <linearGradient id="baseWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7A5226" />
+      <stop offset="50%" stop-color="#5C3B18" />
+      <stop offset="100%" stop-color="#3D260E" />
+    </linearGradient>
+
+    
+    <linearGradient id="panGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE47F" />
+      <stop offset="55%" stop-color="#DDA92D" />
+      <stop offset="100%" stop-color="#9E6D12" />
+    </linearGradient>
+  </defs>
+
+  
+  <ellipse id="scale-shadow" cx="200" cy="294" rx="108" ry="11" fill="#000000" opacity="0.18" />
+
+  
+  <g id="scale-stand">
+    
+    <rect x="114" y="274" width="172" height="16" rx="5" fill="url(#baseWood)" stroke="#3D260E" stroke-width="3" />
+    <path d="M 134 274 L 146 256 L 254 256 L 266 274 Z" fill="url(#scaleGold)" stroke="#47310D" stroke-width="3" stroke-linejoin="round" />
+
+    
+    <rect x="191" y="96" width="18" height="160" fill="url(#pillarGold)" stroke="#47310D" stroke-width="3" />
+    
+    <rect x="186" y="176" width="28" height="10" rx="4" fill="url(#scaleGold)" stroke="#47310D" stroke-width="2.5" />
+
+    
+    <path d="M 193 96 L 200 54 L 207 96 Z" fill="url(#scaleGold)" stroke="#47310D" stroke-width="2.8" stroke-linejoin="round" />
+    <circle cx="200" cy="52" r="7" fill="url(#scaleGold)" stroke="#47310D" stroke-width="2.8" />
+  </g>
+
+  
+  <g transform="translate(200, 96)">
+    <g id="scale-beam" style="transform-box: fill-box; transform-origin: center;">
+      
+      <circle cx="0" cy="0" r="145" fill="none" />
+
+      
+      <path d="M -128 -4 Q -64 -10, 0 -8 Q 64 -10, 128 -4 L 128 4 Q 64 10, 0 8 Q -64 10, -128 4 Z" fill="url(#scaleGold)" stroke="#47310D" stroke-width="3" stroke-linejoin="round" />
+      
+      <line x1="-116" y1="-3" x2="116" y2="-3" stroke="#FFF4B8" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+      
+      <circle cx="-126" cy="0" r="6" fill="url(#scaleGold)" stroke="#47310D" stroke-width="2.5" />
+      <circle cx="126" cy="0" r="6" fill="url(#scaleGold)" stroke="#47310D" stroke-width="2.5" />
+
+      
+      <g transform="translate(-126, 6)">
+        <g id="pan-left" style="transform-box: fill-box; transform-origin: 50% 0%;">
+          
+          <line x1="0" y1="0" x2="-40" y2="96" stroke="#47310D" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="0" y1="0" x2="40" y2="96" stroke="#47310D" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="0" y1="0" x2="0" y2="96" stroke="#8C5E0C" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+          
+          <path d="M -46 96 L 46 96 C 42 122, -42 122, -46 96 Z" fill="url(#panGold)" stroke="#47310D" stroke-width="3" stroke-linejoin="round" />
+          
+          <rect x="-48" y="92" width="96" height="6" rx="3" fill="#FCE47F" stroke="#47310D" stroke-width="2.5" />
+        </g>
+      </g>
+
+      
+      <g transform="translate(126, 6)">
+        <g id="pan-right" style="transform-box: fill-box; transform-origin: 50% 0%;">
+          
+          <line x1="0" y1="0" x2="-40" y2="96" stroke="#47310D" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="0" y1="0" x2="40" y2="96" stroke="#47310D" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="0" y1="0" x2="0" y2="96" stroke="#8C5E0C" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+          
+          <path d="M -46 96 L 46 96 C 42 122, -42 122, -46 96 Z" fill="url(#panGold)" stroke="#47310D" stroke-width="3" stroke-linejoin="round" />
+          
+          <rect x="-48" y="92" width="96" height="6" rx="3" fill="#FCE47F" stroke="#47310D" stroke-width="2.5" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="scale-pivot">
+    <circle cx="200" cy="96" r="12" fill="url(#scaleGold)" stroke="#47310D" stroke-width="3" />
+    <circle cx="197" cy="93" r="3" fill="#FFF8CC" />
+  </g>
+</svg>

@@ -14,7 +14,7 @@ let ctx: gsap.Context | null = null;
 
 // Carga automática de los gifs/imágenes de videos
 const assetModules = import.meta.glob<string>(
-  "@/assets/*.{gif,jpg,jpeg,png,webp}",
+  "@/assets/peru-es-clave/*.{gif,jpg,jpeg,png,webp}",
   { eager: true, import: "default" },
 );
 const allMedia = Object.values(assetModules);
@@ -86,11 +86,6 @@ onMounted(() => {
         end: "+=850%", // Ampliado para abarcar las 9 paradas de forma holgada
         pin: true,
         scrub: 0.6,
-        snap: {
-          snapTo: "labelsDirectional",
-          duration: { min: 0.25, max: 0.5 },
-          ease: "power2.inOut",
-        },
       },
     });
 
@@ -223,7 +218,18 @@ onMounted(() => {
         ease: "back.out(1.1)",
       })
       .to(
-        [".js-mountain-left", ".js-mountain-right", ".js-crops-mound"],
+        [".js-mountain-left", ".js-mountain-right"],
+        {
+          autoAlpha: 1,
+          y: -290,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: "power2.out",
+        },
+        "<0.2",
+      )
+      .to(
+        ".js-crops-mound",
         {
           autoAlpha: 1,
           y: 0,
@@ -260,9 +266,73 @@ onMounted(() => {
       .to(".js-sack-container", {
         autoAlpha: 1,
         y: 0,
+        scale: 2,
         duration: 0.9,
         ease: "back.out(1.15)",
       })
+      .to(
+        ".js-grass-bg",
+        {
+          autoAlpha: 1,
+          y: 40,
+          duration: 0.7,
+          ease: "back.out(1.1)",
+        },
+        "<",
+      )
+      .to(
+        ".js-mountain-right",
+        {
+          autoAlpha: 1,
+          x: 30,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: "power2.out",
+        },
+        "<",
+      )
+      .to(
+        ".js-mountain-left",
+        {
+          autoAlpha: 1,
+          x: -30,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: "power2.out",
+        },
+        "<",
+      )
+      .to(
+        ".js-crops-mound",
+        {
+          autoAlpha: 1,
+          y: 20,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: "power2.out",
+        },
+        "<",
+      )
+      .to(
+        ".js-cloud-left",
+        {
+          autoAlpha: 1,
+          x: -30,
+          duration: 0.8,
+          ease: "power2.out",
+        },
+        "<",
+      )
+      .to(
+        ".js-cloud-right",
+        {
+          autoAlpha: 1,
+          x: 30,
+          duration: 0.8,
+          ease: "power2.out",
+        },
+        "<",
+      )
       .addLabel("step-6")
 
       // step-7: Flash / fade in a blanco y aparece "Prosperidad falaz"
@@ -547,7 +617,7 @@ onUnmounted(() => ctx?.revert());
       <!-- Montañas y pasto -->
       <img
         src="@/assets/montana-izq.svg"
-        class="js-mountain-left absolute bottom-0 left-0 h-[65vh] w-[42vw] object-contain object-bottom"
+        class="js-mountain-left absolute bottom-0 -left-20 h-[65vh] w-[42vw] object-contain object-bottom"
         alt="Montaña"
       />
       <img

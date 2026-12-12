@@ -174,11 +174,6 @@ onMounted(() => {
         end: "+=900%",
         pin: true,
         scrub: 0.6,
-        snap: {
-          snapTo: "labelsDirectional",
-          duration: { min: 0.25, max: 0.5 },
-          ease: "power2.inOut",
-        },
       },
     });
 
@@ -763,7 +758,7 @@ onUnmounted(() => {
       class="js-tributo-stage absolute inset-0 z-20 flex flex-col justify-between px-[8vw] pt-[20vh] pb-[9vh] pointer-events-none"
     >
       <!-- Bullets animados con SplitText -->
-      <ul class="flex flex-col gap-6 font-sans text-zinc-100">
+      <ul class="flex flex-col gap-20 font-sans text-zinc-100">
         <li
           class="js-bullet-row flex items-center gap-5 text-3xl sm:text-4xl md:text-5xl font-medium"
         >

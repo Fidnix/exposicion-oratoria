@@ -40,11 +40,6 @@ onMounted(() => {
         end: "+=240%",
         pin: true,
         scrub: 0.6,
-        snap: {
-          snapTo: "labelsDirectional",
-          duration: { min: 0.25, max: 0.5 },
-          ease: "power2.inOut",
-        },
       },
     });
 
@@ -72,7 +67,7 @@ onMounted(() => {
         ".js-george-photo",
         {
           autoAlpha: 1,
-          y: 0,
+          y: -209,
           duration: 0.95,
           ease: "power2.out",
         },
@@ -142,7 +137,7 @@ onUnmounted(() => {
       <img
         :src="georgeJpeg"
         alt="George Santayana"
-        class="w-full h-auto block -scale-x-100 mix-blend-multiply"
+        class="w-full h-auto block -scale-x-200 scale-y-200 mix-blend-multiply"
       />
     </div>
 
@@ -153,7 +148,7 @@ onUnmounted(() => {
       <figure class="w-full max-w-[680px] text-left">
         <blockquote
           ref="quoteRef"
-          class="font-serif font-bold text-3xl sm:text-4xl md:text-[3.1rem] text-[#1e293b] leading-[1.22] tracking-tight"
+          class="font-serif font-bold text-5xl sm:text-4xl md:text-[3.1rem] text-[#1e293b] leading-[1.22] tracking-tight"
         >
           “Aquellos que no pueden recordar el pasado están condenados a
           repetirlo”

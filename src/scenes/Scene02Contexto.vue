@@ -498,11 +498,6 @@ onMounted(() => {
         end: "+=950%",
         pin: true,
         scrub: 0.6,
-        snap: {
-          snapTo: "labelsDirectional",
-          duration: { min: 0.25, max: 0.5 },
-          ease: "power2.inOut",
-        },
       },
     });
 
@@ -550,7 +545,7 @@ onMounted(() => {
       )
       .to(
         ".js-island-group",
-        { y: "0%", autoAlpha: 1, duration: 0.95, ease: "power3.out" },
+        { y: "-45%", autoAlpha: 1, duration: 0.95, ease: "power3.out" },
         "<0.12",
       )
       .to(

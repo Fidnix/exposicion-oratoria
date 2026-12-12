@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220">
+  <defs>
+    
+    <linearGradient id="capTopGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#455368" />
+      <stop offset="50%" stop-color="#2D3748" />
+      <stop offset="100%" stop-color="#1C232E" />
+    </linearGradient>
+
+    
+    <linearGradient id="capBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#232B38" />
+      <stop offset="35%" stop-color="#354152" />
+      <stop offset="80%" stop-color="#1E2530" />
+      <stop offset="100%" stop-color="#151A22" />
+    </linearGradient>
+
+    
+    <linearGradient id="tasselGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE47F" />
+      <stop offset="50%" stop-color="#E5B63E" />
+      <stop offset="100%" stop-color="#B58019" />
+    </linearGradient>
+  </defs>
+
+  
+  <ellipse id="cap-shadow" cx="140" cy="194" rx="86" ry="10" fill="#000000" opacity="0.18" />
+
+  
+  <g id="cap-base">
+    <path d="M 76 108 L 76 154 C 76 176, 204 176, 204 154 L 204 108 Z" fill="url(#capBaseGrad)" stroke="#12161C" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <path d="M 78 112 L 140 144 L 202 112 L 202 126 L 140 156 L 78 126 Z" fill="#0F131A" opacity="0.45" />
+    
+    <path d="M 96 130 L 96 162" stroke="#5A6B82" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+  </g>
+
+  
+  <g id="cap-board">
+    
+    <polygon points="28,86 28,93 140,145 252,93 252,86 140,138" fill="#1A202B" stroke="#12161C" stroke-width="3" stroke-linejoin="round" />
+
+    
+    <polygon points="140,34 252,86 140,138 28,86" fill="url(#capTopGrad)" stroke="#12161C" stroke-width="3.2" stroke-linejoin="round" />
+
+    
+    <line x1="44" y1="84" x2="136" y2="41" stroke="#687B96" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+  </g>
+
+  
+  <g id="cap-tassel">
+    
+    <path d="M 140 84 Q 186 90, 218 106 Q 225 110, 225 120 L 225 150" fill="none" stroke="#47310D" stroke-width="7.5" stroke-linecap="round" />
+    <path d="M 140 84 Q 186 90, 218 106 Q 225 110, 225 120 L 225 150" fill="none" stroke="url(#tasselGold)" stroke-width="3.8" stroke-linecap="round" />
+
+    
+    <path d="M 220 156 L 214 184 C 218 188, 232 188, 236 184 L 230 156 Z" fill="url(#tasselGold)" stroke="#47310D" stroke-width="2.8" stroke-linejoin="round" />
+    <line x1="225" y1="160" x2="225" y2="185" stroke="#9E6D12" stroke-width="1.8" stroke-linecap="round" />
+
+    
+    <rect x="219" y="148" width="12" height="9" rx="3" fill="url(#tasselGold)" stroke="#47310D" stroke-width="2.5" />
+
+    
+    <ellipse cx="140" cy="84" rx="9" ry="5.5" fill="url(#tasselGold)" stroke="#47310D" stroke-width="2.5" />
+  </g>
+</svg>
